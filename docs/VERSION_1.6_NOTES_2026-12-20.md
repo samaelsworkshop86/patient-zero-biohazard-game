@@ -24,3 +24,9 @@ Population 150 per zone, no respawns. Biomass cap 100. Mutation costs Infector 2
 
 ## Manual controls rule
 Every 3D model viewer gets manual controls: phase/animation buttons, AUTO LOOP toggle, PAUSE/PLAY (locked 2026-12-20). Walking animation: feet/legs lift like regular human walking, never sliding.
+
+## Maintenance update — 2026-12-23
+- Jeep mounted gunner damage increased from 5 to 6 per round in both City and Residential. Jeep burst remains 6 rounds (maximum 36 damage per burst).
+- Soldier fire remains a 5-round burst at 5 damage per round.
+- Severe conversion remains 55%; soldier scale remains 1.00; mutation range remains 72. Population and mutation costs are unchanged.
+- Both zone source files were synced from the verified Patient Zero development branch. City and Residential regression tests and syntax checks passed in live-game CI run 51391671693.
