@@ -1,0 +1,38 @@
+name: Patient Zero Live Game Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patient-zero-live-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: City and Residential Node suites
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run City extraction and adapter tests
+        run: node tests/city.test.js
+      - name: Run Residential extraction and adapter tests
+        run: node tests/residential.test.js
+      - name: Syntax-check runtime modules
+        run: |
+          node --check engine/core.js
+          node --check engine/shell.js
+          node --check zones/city.js
+          node --check zones/residential.js
