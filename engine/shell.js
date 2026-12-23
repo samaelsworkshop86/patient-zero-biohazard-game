@@ -182,7 +182,7 @@
     if(statusEl)statusEl.textContent='Loading '+id+'...';
     zoneLoading[id]=new Promise(function(resolve,reject){
       var sc=document.createElement('script');
-      sc.src=zoneScripts[id]+'?v=20261223h';
+      sc.src=zoneScripts[id]+'?v=20261223i';
       sc.onload=function(){window[zoneGlobals[id]]?resolve(window[zoneGlobals[id]]):reject(new Error(id+' script loaded but zone missing'));};
       sc.onerror=function(){delete zoneLoading[id];reject(new Error(id+' script failed to load — check connection and retry'));};
       document.head.appendChild(sc);
