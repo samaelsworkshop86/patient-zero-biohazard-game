@@ -1,14 +1,40 @@
-# Patient Zero: Biohazard — Campaign v1.6
+# Patient Zero: Biohazard — Campaign v1.8
 
 Play free in your browser: https://samaelsworkshop86.github.io/patient-zero-biohazard-game/
 
-You are Patient Zero. It starts as a completely normal day — until you infect your first person. Build your horde, earn Biomass, and mutate your infected: Infector 20, Runner 40, Mutator 50, Brute 60.
+You are Patient Zero. Infect the City, build your horde, earn Biomass, and mutate your infected (Infector 20 / Runner 40 / Mutator 50 / Brute 60). Zone 1 City first; completing it unlocks Zone 2 Residential. 150 humans per zone, no respawns, threat thresholds 10/20/30/40.
 
-- Zone 1: City — take the district.
-- Zone 2: Residential — unlocks after completing the City.
-- 150 humans per zone. Nobody new ever spawns; escalation converts people already there: police (Military Police), SWAT, soldiers, Sergeants, and army jeeps with turret gunners.
-- Threat rises at 10 / 20 / 30 / 40 infected. Win when Humans reaches zero.
+## v1.8 (2026-12-23)
+Aaron version bump 1.6 to 1.8. Includes Dec 23 rebalance (Severe 55%, jeep 6-round/6 damage, soldier 5-round/5 damage), bug fixes, and same-height adults (1.00; Zone 2 kids stay 0.74, Brute larger). Notes: `docs/VERSION_1.8_NOTES_2026-12-23.md`.
 
-v1.6 (2026-12-20; maintenance update 2026-12-23): new jeep, soldier, MP officer and Sergeant models in both zones, gun-pose fix, updated social preview. Jeep gunner now fires 6-round bursts at 6 damage per round; soldier fire remains 5-round bursts at 5 damage per round. Full notes in `docs/VERSION_1.6_NOTES_2026-12-20.md`. Open the in-game Guide for controls, Biomass, and mutations.
+## v1.6 (2026-12-20)
+Signed-off models now in Zone 1/2: army brownish-green military jeep (white star hood, driver + standing turret gunner, spinning wheels), full-camo regular soldier with MP6, Military Police officer replacing police, Sergeant beret/chevrons on every 5th soldier. Gun-pose fix: weapons aim horizontally forward two-handed. Social preview updated to Campaign v1.6. Full notes: `docs/VERSION_1.6_NOTES_2026-12-20.md`.
 
-Plain JavaScript + Three.js. No install, no build step.
+Zone 3 Military assets (signed off, gameplay not yet integrated) live in `assets/zone3/`: MP vehicle, MP officer, Sergeant + squad, unarmed personnel, regular soldier, military jeep.
+
+Source repo working branch: `engine/phase2-foundation`. Public game repo: `samaelsworkshop86/patient-zero-biohazard-game` (GitHub Pages). Plain JavaScript + Three.js, no build step.
+
+---
+
+## Backup history (2026-12-10)
+
+Step 1 backup created 2026-12-10 at Aaron's explicit go-ahead (Option D first, Option C destination).
+Original Google AI Studio projects were exported read-only and remain untouched.
+
+## Contents
+- `backups/zone1-city/` — untouched source export of Zone 1 City ("Patient Zero: Biohazard", Studio app 699597de-b944-4c7a-ba2d-0f8a46ecfe69). Game code is the single `index.html` (454,230 bytes) plus Studio/Vite scaffold files.
+- `backups/zone2-residential/` — untouched source export of Zone 2 Residential ("Patient Zero: Biohazard — Zone 2 Residential", Studio app 6a73b420-44a4-47c2-ba1a-7901a757418d). Game code is the single `index.html` (583,856 bytes) plus scaffold files.
+
+## Export ZIP hashes (SHA-256, full ZIPs retained locally by Muse)
+- Zone 1 City ZIP (11,227,570 bytes): 379922e0353b7586fa9e29137a6ffe7de9388610dc045639dffa19aeb928116e
+- Zone 2 Residential ZIP (5,453,139 bytes): 9cc9dfc826ceb848456f7ac65fe7df01b969b50837252ffc62abf4601f50a995
+
+## Exclusions (not game source)
+- `.aistudio/artifacts/.../.tempmediaStorage/` chat-media images inside the ZIPs (bulk of ZIP size; not referenced by the game code — verified 0 references in either index.html).
+- `.env.example` placeholder files (no secrets; Studio injects keys at runtime).
+- 5 binary `.webp` concept images under Zone 1 `public/assets/aistudio/` (not referenced by game code; binary files cannot go through this push route — retained in the full local ZIP).
+
+## Locked reference values
+City 150 humans, Residential 150 humans. Mutation costs: Infector 20, Runner 40, Mutator 50, Brute 60 Biomass. Threat thresholds 10/20/30/40.
+
+No engine extraction, merging, or gameplay changes are authorized by this backup. Next steps require Aaron's explicit go-ahead.
